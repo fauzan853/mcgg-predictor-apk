@@ -1,0 +1,28 @@
+<!-- Izin jendela melayang (Overlay) di atas game MCGG -->
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<!-- Izin menangkap layar (MediaProjection) di latar belakang -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+<application
+    android:allowBackup="true"
+    android:label="MCGG Predictor"
+    android:theme="@style/Theme.Material3.Dark.NoActionBar">
+
+    <activity
+        android:name=".MainActivity"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <service
+        android:name=".OverlayService"
+        android:enabled="true"
+        android:exported="false"
+        android:foregroundServiceType="mediaProjection" />
+
+</application>
